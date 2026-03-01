@@ -16,6 +16,14 @@ memory = MemoryEngine()
 class MessageRequest(BaseModel):
     message: str
 
+
+@app.get("/")
+def status():
+    return {
+        "status": "Ok"
+    }
+
+
 @app.post("/process-message")
 async def process_message(request: MessageRequest):
 
@@ -49,3 +57,5 @@ async def process_message(request: MessageRequest):
         "status": "ok",
         "reply": reply
     }
+
+
